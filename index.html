@@ -1,1 +1,465 @@
-<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Declaración Patrimonial</title><style>body{font-family:Arial;background:#f3f6fb;margin:0}header{background:#2563eb;color:#fff;padding:20px;text-align:center}.container{max-width:1200px;margin:auto;padding:20px}.card{background:#fff;padding:25px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,.08)}input,textarea{width:100%;padding:18px;font-size:18px;border-radius:12px;border:1px solid #ccc;box-sizing:border-box}button{padding:15px 20px;font-size:16px;border:none;border-radius:12px;cursor:pointer;margin-top:10px}.primary{background:#2563eb;color:#fff}.secondary{background:#e5e7eb}table{width:100%;border-collapse:collapse;margin-top:15px}th,td{border:1px solid #ccc;padding:10px}th{background:#dbeafe}</style></head><body><header><h1>Generador XML Declaración Patrimonial</h1></header><div class='container'><div class='card'><h2>Datos Generales</h2><label>Nombre</label><input id='nombre'><label>Identificación</label><input id='ident'><label>Total Declarado</label><input id='total'><button class='secondary' onclick='cargarEjemplo()'>Cargar Ejemplo Ficticio</button><button class='primary' onclick='generarXML()'>Generar XML</button></div><div class='card'><h2>Vista XML</h2><textarea id='xml' rows='18'></textarea></div></div><script>function cargarEjemplo(){document.getElementById('nombre').value='INVERSIONES DEMO S.A.';document.getElementById('ident').value='1799999999001';document.getElementById('total').value='850000.00';}function generarXML(){let xml=`<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>\n<decPat>\n<nombre>${document.getElementById('nombre').value}</nombre>\n<numIdent>${document.getElementById('ident').value}</numIdent>\n<totalDeclarado>${document.getElementById('total').value}</totalDeclarado>\n</decPat>`;document.getElementById('xml').value=xml;let blob=new Blob([xml],{type:'application/xml'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='declaracion.xml';a.click();}</script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador XML Declaración Patrimonial</title>
+<style>
+:root{
+  --azul:#0b4ea2;
+  --azul2:#2563eb;
+  --verde:#16a34a;
+  --gris:#f3f6fb;
+  --borde:#cbd5e1;
+  --rojo:#dc2626;
+}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--gris);
+  color:#111827;
+}
+header{
+  background:linear-gradient(90deg,#073b7a,#0b4ea2);
+  color:white;
+  padding:22px;
+}
+header h1{margin:0;font-size:28px;}
+header p{margin:6px 0 0;}
+main{
+  max-width:1450px;
+  margin:auto;
+  padding:20px;
+}
+.card{
+  background:white;
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 4px 14px rgba(0,0,0,.08);
+}
+h2{
+  margin-top:0;
+  color:var(--azul);
+  font-size:22px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:18px;
+}
+label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:8px;
+  font-size:16px;
+}
+input,select,textarea{
+  width:100%;
+  box-sizing:border-box;
+  padding:16px;
+  font-size:18px;
+  border-radius:12px;
+  border:1px solid var(--borde);
+  background:white;
+}
+textarea{
+  min-height:280px;
+  font-family:Consolas, monospace;
+  font-size:15px;
+}
+button{
+  border:0;
+  border-radius:12px;
+  padding:15px 22px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:6px 6px 6px 0;
+}
+.btn-azul{background:var(--azul2);color:white;}
+.btn-verde{background:var(--verde);color:white;}
+.btn-gris{background:#e5e7eb;color:#111827;}
+.btn-rojo{background:var(--rojo);color:white;padding:10px 14px;}
+.table-wrap{
+  overflow-x:auto;
+}
+table{
+  width:100%;
+  min-width:1150px;
+  border-collapse:collapse;
+  margin-top:14px;
+}
+th{
+  background:#dbeafe;
+  color:#1e3a8a;
+  padding:12px;
+  font-size:15px;
+  border:1px solid var(--borde);
+}
+td{
+  border:1px solid var(--borde);
+  padding:8px;
+}
+td input, td select{
+  min-width:135px;
+  padding:13px;
+  font-size:16px;
+}
+.actions{
+  position:sticky;
+  bottom:0;
+  background:rgba(243,246,251,.96);
+  border-top:1px solid var(--borde);
+  padding:15px;
+  text-align:center;
+}
+.note{
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  border-radius:14px;
+  padding:16px;
+  font-size:15px;
+  line-height:1.5;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Generador XML Declaración Patrimonial</h1>
+  <p>Formulario editable con ejemplo ficticio para generar archivo XML</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>1. Información general</h2>
+<div class="grid">
+  <div><label>Año</label><input id="anio" value="2026"></div>
+  <div><label>Tipo declaración</label><input id="tipoDec" value="IND"></div>
+  <div><label>Tipo identificación</label><input id="tipoIdent" value="R"></div>
+  <div><label>Número identificación</label><input id="numIdent"></div>
+  <div style="grid-column:1/-1"><label>Nombre completo</label><input id="nombre"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>2. Patrimonio</h2>
+<div class="grid">
+  <div><label>Total declarado</label><input id="totalDeclarado" type="number" step="0.01"></div>
+  <div><label>Atribuible hijos</label><input id="atribuibleHijos" type="number" step="0.01"></div>
+  <div><label>Sociedad conyugal</label><input id="sociedadConyugal" type="number" step="0.01"></div>
+  <div><label>Individual</label><input id="individual" type="number" step="0.01"></div>
+  <div><label>Año anterior</label><input id="anioAnterior" type="number" step="0.01"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Dinero / inversiones</h2>
+<button class="btn-azul" onclick="agregarDinero()">+ Agregar dinero</button>
+<div class="table-wrap">
+<table id="tablaDinero">
+<thead>
+<tr>
+<th>Dinero en</th><th>Tipo inversión</th><th>Ubicación</th><th>País</th><th>IFI Ecuador / Banco</th><th>Moneda</th><th>Saldo</th><th>Partes relacionadas</th><th>Acción</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Vehículos</h2>
+<button class="btn-azul" onclick="agregarVehiculo()">+ Agregar vehículo</button>
+<div class="table-wrap">
+<table id="tablaVehiculos">
+<thead>
+<tr>
+<th>Tipo vehículo</th><th>Placa / matrícula</th><th>Ubicación</th><th>País</th><th>Valor</th><th>Acción</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Bienes inmuebles</h2>
+<button class="btn-azul" onclick="agregarInmueble()">+ Agregar inmueble</button>
+<div class="table-wrap">
+<table id="tablaInmuebles">
+<thead>
+<tr>
+<th>Tipo inmueble</th><th>Ubicación</th><th>Cód. país</th><th>Provincia</th><th>Cantón</th><th>Fecha inscripción</th><th>Clave catastral / predial</th><th>Valor</th><th>Acción</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>6. Pasivos / deudas</h2>
+<button class="btn-azul" onclick="agregarPasivo()">+ Agregar pasivo</button>
+<div class="table-wrap">
+<table id="tablaPasivos">
+<thead>
+<tr>
+<th>Tipo acreedor</th><th>Domicilio acreedor</th><th>Valor deuda</th><th>País acreedor</th><th>Nombre acreedor</th><th>Tipo identificación</th><th>Número identificación</th><th>Partes relacionadas</th><th>Acción</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>7. Vista previa XML</h2>
+<textarea id="preview" readonly></textarea>
+<div class="note">
+  Usa <b>Cargar ejemplo ficticio</b> para llenar todos los campos con datos inventados. Luego puedes editar cualquier casilla y presionar <b>Generar y descargar XML</b>.
+</div>
+</section>
+
+</main>
+
+<div class="actions">
+  <button class="btn-gris" onclick="cargarEjemplo()">Cargar ejemplo ficticio</button>
+  <button class="btn-verde" onclick="generarXML(true)">Generar y descargar XML</button>
+  <button class="btn-azul" onclick="generarXML(false)">Solo vista previa</button>
+  <button class="btn-gris" onclick="limpiar()">Limpiar</button>
+</div>
+
+<script>
+function esc(v){
+  return String(v ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&apos;");
+}
+function money(v){ return (parseFloat(v || 0)).toFixed(2); }
+function del(){ return `<button class="btn-rojo" onclick="this.closest('tr').remove()">Borrar</button>`; }
+function inp(v="", type="text"){ return `<input type="${type}" value="${esc(v)}">`; }
+
+function agregarDinero(d={}){
+  const tr=document.createElement("tr");
+  tr.innerHTML=`
+  <td>${inp(d.dineroEn||"IFI")}</td>
+  <td>${inp(d.tipoInversion||"4")}</td>
+  <td>${inp(d.ubicacion||"ECU")}</td>
+  <td>${inp(d.pais||"593")}</td>
+  <td>${inp(d.ifiEcuador||"")}</td>
+  <td>${inp(d.tipoMoneda||"DOLARES")}</td>
+  <td>${inp(d.saldo||"0.00","number")}</td>
+  <td>${inp(d.partesRelacionadas||"2")}</td>
+  <td>${del()}</td>`;
+  document.querySelector("#tablaDinero tbody").appendChild(tr);
+}
+
+function agregarVehiculo(d={}){
+  const tr=document.createElement("tr");
+  tr.innerHTML=`
+  <td>${inp(d.tipoVehiculo||"1")}</td>
+  <td>${inp(d.placa||"")}</td>
+  <td>${inp(d.ubicacion||"ECU")}</td>
+  <td>${inp(d.pais||"593")}</td>
+  <td>${inp(d.valor||"0.00","number")}</td>
+  <td>${del()}</td>`;
+  document.querySelector("#tablaVehiculos tbody").appendChild(tr);
+}
+
+function agregarInmueble(d={}){
+  const tr=document.createElement("tr");
+  tr.innerHTML=`
+  <td>${inp(d.tipoInmueble||"1")}</td>
+  <td>${inp(d.ubicacion||"ECU")}</td>
+  <td>${inp(d.codPais||"593")}</td>
+  <td>${inp(d.provincia||"")}</td>
+  <td>${inp(d.canton||"")}</td>
+  <td>${inp(d.fechaInscripcion||"")}</td>
+  <td>${inp(d.claveCat||"")}</td>
+  <td>${inp(d.valor||"0.00","number")}</td>
+  <td>${del()}</td>`;
+  document.querySelector("#tablaInmuebles tbody").appendChild(tr);
+}
+
+function agregarPasivo(d={}){
+  const tr=document.createElement("tr");
+  tr.innerHTML=`
+  <td>${inp(d.tipoAcreedor||"IFI")}</td>
+  <td>${inp(d.domicilioAcreedor||"ECU")}</td>
+  <td>${inp(d.valorDeuda||"0.00","number")}</td>
+  <td>${inp(d.paisAcreedor||"593")}</td>
+  <td>${inp(d.nombreAcreedor||"")}</td>
+  <td>${inp(d.tipoIdentificacionAcreedor||"R")}</td>
+  <td>${inp(d.numeroIdentificacionAcreedor||"")}</td>
+  <td>${inp(d.partesRelacionadas||"2")}</td>
+  <td>${del()}</td>`;
+  document.querySelector("#tablaPasivos tbody").appendChild(tr);
+}
+
+function rows(id){
+  return [...document.querySelectorAll(id+" tbody tr")].map(tr =>
+    [...tr.querySelectorAll("input")].map(i => i.value.trim())
+  );
+}
+
+function cargarEjemplo(){
+  document.getElementById("anio").value="2026";
+  document.getElementById("tipoDec").value="IND";
+  document.getElementById("tipoIdent").value="R";
+  document.getElementById("numIdent").value="0999999999001";
+  document.getElementById("nombre").value="PERSONA DEMO FICTICIA";
+  document.getElementById("totalDeclarado").value="875000.00";
+  document.getElementById("atribuibleHijos").value="0.00";
+  document.getElementById("sociedadConyugal").value="0.00";
+  document.getElementById("individual").value="875000.00";
+  document.getElementById("anioAnterior").value="800000.00";
+
+  document.querySelector("#tablaDinero tbody").innerHTML="";
+  document.querySelector("#tablaVehiculos tbody").innerHTML="";
+  document.querySelector("#tablaInmuebles tbody").innerHTML="";
+  document.querySelector("#tablaPasivos tbody").innerHTML="";
+
+  agregarDinero({tipoInversion:"4", ifiEcuador:"BANCO DEMO UNO", saldo:"25000.00"});
+  agregarDinero({tipoInversion:"4", ifiEcuador:"BANCO DEMO DOS", saldo:"15000.00"});
+  agregarDinero({tipoInversion:"4", ifiEcuador:"BANCO DEMO TRES", saldo:"30000.00"});
+  agregarDinero({tipoInversion:"2", ifiEcuador:"COOPERATIVA DEMO A", saldo:"100000.00"});
+  agregarDinero({tipoInversion:"2", ifiEcuador:"BANCO DEMO CUATRO", saldo:"150000.00"});
+  agregarDinero({tipoInversion:"2", ifiEcuador:"BANCO DEMO CINCO", saldo:"25000.00"});
+  agregarDinero({tipoInversion:"2", ifiEcuador:"COOPERATIVA DEMO B", saldo:"105000.00"});
+
+  agregarVehiculo({tipoVehiculo:"1", placa:"ABC1234", valor:"18000.00"});
+  agregarVehiculo({tipoVehiculo:"1", placa:"XYZ5678", valor:"32000.00"});
+
+  agregarInmueble({tipoInmueble:"1", provincia:"09", canton:"0901", fechaInscripcion:"15/03/2021", claveCat:"PREDIAL-DEMO-001", valor:"250000.00"});
+  agregarInmueble({tipoInmueble:"2", provincia:"09", canton:"0901", fechaInscripcion:"22/07/2019", claveCat:"PREDIAL-DEMO-002", valor:"180000.00"});
+
+  agregarPasivo({tipoAcreedor:"IFI", valorDeuda:"8000.00", nombreAcreedor:"BANCO DEMO HIPOTECARIO", numeroIdentificacionAcreedor:"1790000001001"});
+  agregarPasivo({tipoAcreedor:"COM", valorDeuda:"3500.00", nombreAcreedor:"COMERCIAL DEMO S.A.", numeroIdentificacionAcreedor:"1790000002001"});
+
+  generarXML(false);
+}
+
+function limpiar(){
+  document.querySelectorAll("input").forEach(i=>i.value="");
+  document.getElementById("anio").value="2026";
+  document.getElementById("tipoDec").value="IND";
+  document.getElementById("tipoIdent").value="R";
+  document.querySelector("#tablaDinero tbody").innerHTML="";
+  document.querySelector("#tablaVehiculos tbody").innerHTML="";
+  document.querySelector("#tablaInmuebles tbody").innerHTML="";
+  document.querySelector("#tablaPasivos tbody").innerHTML="";
+  document.getElementById("preview").value="";
+}
+
+function generarXML(descargar){
+  let xml=`<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>\n`;
+  xml+=`<decPat>\n`;
+  xml+=`    <anio>${esc(document.getElementById("anio").value)}</anio>\n`;
+  xml+=`    <tipoDec>${esc(document.getElementById("tipoDec").value)}</tipoDec>\n`;
+  xml+=`    <tipoIdent>${esc(document.getElementById("tipoIdent").value)}</tipoIdent>\n`;
+  xml+=`    <numIdent>${esc(document.getElementById("numIdent").value)}</numIdent>\n`;
+  xml+=`    <nombre>${esc(document.getElementById("nombre").value)}</nombre>\n`;
+  xml+=`    <patrimonio>\n`;
+  xml+=`        <totalDeclarado>${money(document.getElementById("totalDeclarado").value)}</totalDeclarado>\n`;
+  xml+=`        <atribuibleHijos>${money(document.getElementById("atribuibleHijos").value)}</atribuibleHijos>\n`;
+  xml+=`        <sociedadConyugal>${money(document.getElementById("sociedadConyugal").value)}</sociedadConyugal>\n`;
+  xml+=`        <individual>${money(document.getElementById("individual").value)}</individual>\n`;
+  xml+=`        <anioAnterior>${money(document.getElementById("anioAnterior").value)}</anioAnterior>\n`;
+  xml+=`    </patrimonio>`;
+
+  const dinero=rows("#tablaDinero");
+  if(dinero.length){
+    xml+=`<dinero>\n`;
+    dinero.forEach(r=>{
+      xml+=`<detalleDinero>\n`;
+      xml+=`    <dineroEn>${esc(r[0])}</dineroEn>\n`;
+      xml+=`    <tipoInversion>${esc(r[1])}</tipoInversion>\n`;
+      xml+=`    <ubicacion>${esc(r[2])}</ubicacion>\n`;
+      xml+=`    <pais>${esc(r[3])}</pais>\n`;
+      xml+=`    <ifiEcuador>${esc(r[4])}</ifiEcuador>\n`;
+      xml+=`    <tipoMoneda>${esc(r[5])}</tipoMoneda>\n`;
+      xml+=`    <saldo>${money(r[6])}</saldo>\n`;
+      xml+=`    <partesRelacionadas>${esc(r[7])}</partesRelacionadas>\n`;
+      xml+=`</detalleDinero>\n\n`;
+    });
+    xml+=`</dinero>`;
+  }
+
+  const veh=rows("#tablaVehiculos");
+  if(veh.length){
+    xml+=`<vehiculos>\n`;
+    veh.forEach(r=>{
+      xml+=`<detalleVehiculos>\n`;
+      xml+=`    <tipoVehiculo>${esc(r[0])}</tipoVehiculo>\n`;
+      xml+=`    <placa>${esc(r[1])}</placa>\n`;
+      xml+=`    <ubicacion>${esc(r[2])}</ubicacion>\n`;
+      xml+=`    <pais>${esc(r[3])}</pais>\n`;
+      xml+=`    <valor>${money(r[4])}</valor>\n`;
+      xml+=`</detalleVehiculos>\n\n`;
+    });
+    xml+=`</vehiculos>`;
+  }
+
+  const inm=rows("#tablaInmuebles");
+  if(inm.length){
+    xml+=`<bienesInmuebles>\n`;
+    inm.forEach(r=>{
+      xml+=`<detalleBienesInmuebles>\n`;
+      xml+=`    <tipoInmueble>${esc(r[0])}</tipoInmueble>\n`;
+      xml+=`    <ubicacion>${esc(r[1])}</ubicacion>\n`;
+      xml+=`    <codPais>${esc(r[2])}</codPais>\n`;
+      xml+=`    <provincia>${esc(r[3])}</provincia>\n`;
+      xml+=`    <canton>${esc(r[4])}</canton>\n`;
+      xml+=`    <fechaInscripcion>${esc(r[5])}</fechaInscripcion>\n`;
+      xml+=`    <claveCat>${esc(r[6])}</claveCat>\n`;
+      xml+=`    <valor>${money(r[7])}</valor>\n`;
+      xml+=`</detalleBienesInmuebles>\n\n`;
+    });
+    xml+=`</bienesInmuebles>`;
+  }
+
+  const pas=rows("#tablaPasivos");
+  if(pas.length){
+    xml+=`<pasivo>\n`;
+    pas.forEach(r=>{
+      xml+=`<detallePasivo>\n`;
+      xml+=`    <tipoAcreedor>${esc(r[0])}</tipoAcreedor>\n`;
+      xml+=`    <domicilioAcreedor>${esc(r[1])}</domicilioAcreedor>\n`;
+      xml+=`    <valorDeuda>${money(r[2])}</valorDeuda>\n`;
+      xml+=`    <paisAcreedor>${esc(r[3])}</paisAcreedor>\n`;
+      xml+=`    <nombreAcreedor>${esc(r[4])}</nombreAcreedor>\n`;
+      xml+=`    <tipoIdentificacionAcreedor>${esc(r[5])}</tipoIdentificacionAcreedor>\n`;
+      xml+=`    <numeroIdentificacionAcreedor>${esc(r[6])}</numeroIdentificacionAcreedor>\n`;
+      xml+=`    <partesRelacionadas>${esc(r[7])}</partesRelacionadas>\n`;
+      xml+=`</detallePasivo>\n`;
+    });
+    xml+=`</pasivo>`;
+  }
+
+  xml+=`</decPat>`;
+  document.getElementById("preview").value=xml;
+
+  if(descargar){
+    const blob=new Blob([xml],{type:"application/xml"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download="declaracion_patrimonial_demo.xml";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+}
+
+agregarDinero();
+agregarVehiculo();
+agregarInmueble();
+agregarPasivo();
+</script>
+</body>
+</html>
